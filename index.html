@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5e4b">
+<meta name="robots" content="noindex, nofollow">
+<title>Doroff Dinner Plan · Dec 17–28</title>
+<style>
+  :root {
+    --green: #1f5e4b;
+    --green-dark: #164538;
+    --red: #b83b3b;
+    --gold: #e9b44c;
+    --cream: #fbf6ec;
+    --ink: #2b2b2b;
+    --muted: #6d6a63;
+    --line: #e8e0d0;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--cream);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  textarea, input { font: inherit; }
+
+  .hero {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    color: #fff;
+    padding: calc(24px + env(safe-area-inset-top)) 20px 28px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.15; }
+  .hero p { margin: 0 0 14px; font-size: 17px; opacity: .95; }
+  .howto { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .howto li {
+    background: rgba(255,255,255,.14);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+  .howto b { color: var(--gold); }
+
+  .progress {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(251,246,236,.96);
+    backdrop-filter: blur(6px);
+    padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px; color: var(--muted);
+  }
+  .bar { height: 8px; background: var(--line); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--green); border-radius: 99px; transition: width .3s; }
+
+  main { padding: 14px 14px 8px; display: grid; gap: 16px; max-width: 640px; margin: 0 auto; }
+
+  .day {
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(60,40,10,.08);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .day.xmas { border: 2px solid var(--red); }
+  .dayhead {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 16px;
+    background: #f3ecdc;
+  }
+  .day.xmas .dayhead { background: #f8e3e0; }
+  .date b { font-size: 20px; margin-right: 6px; }
+  .date span { color: var(--muted); }
+  .wx { text-align: right; font-size: 15px; white-space: nowrap; }
+  .wx small { display: block; color: var(--muted); font-size: 12px; }
+  .daynote { margin: 0; padding: 10px 16px 0; color: var(--muted); font-size: 14px; }
+
+  .slot { padding: 14px 16px 16px; }
+  .slot + .slot { border-top: 1px dashed var(--line); }
+  .slot.pick { outline: 3px dashed var(--gold); outline-offset: -3px; background: #fff9e8; cursor: pointer; }
+  .slot.picking { outline: 3px solid var(--green); outline-offset: -3px; background: #e9f4ef; }
+  .slotlabel {
+    font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 6px;
+  }
+  .badge {
+    display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 99px;
+    font-size: 11px; letter-spacing: 0; text-transform: none; font-weight: 700;
+    background: var(--gold); color: #5a3e00;
+  }
+  .meal { display: flex; gap: 12px; align-items: flex-start; }
+  .emoji { font-size: 38px; line-height: 1; }
+  .meal h3 { margin: 0 0 2px; font-size: 20px; line-height: 1.2; }
+  .meal p { margin: 0; color: var(--muted); font-size: 15px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    padding: 3px 10px; border-radius: 99px; background: #eef3f0; color: var(--green-dark);
+    font-size: 12px; font-weight: 600;
+  }
+  .chip.warn { background: #fbe9d4; color: #8a4b00; }
+
+  .react { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .react button {
+    min-height: 52px; border-radius: 14px; border: 2px solid var(--line); background: #fff;
+    font-weight: 600; font-size: 15px; padding: 6px 4px; line-height: 1.15;
+  }
+  .react button span { display: block; font-size: 20px; }
+  .react button.on.love { border-color: var(--red); background: #fdeceb; }
+  .react button.on.ok   { border-color: var(--green); background: #e9f4ef; }
+  .react button.on.no   { border-color: #8a6d1d; background: #fff4d6; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tools button {
+    min-height: 44px; padding: 0 14px; border-radius: 99px;
+    border: 1.5px solid var(--green); background: #fff; color: var(--green-dark); font-weight: 600; font-size: 15px;
+  }
+  .tools button.ghost { border-color: var(--line); color: var(--muted); }
+
+  textarea {
+    width: 100%; min-height: 76px; margin-top: 10px; padding: 10px 12px;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fffdf8; resize: vertical;
+  }
+  textarea:focus, input:focus { outline: 3px solid rgba(31,94,75,.3); border-color: var(--green); }
+  .ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ideas button {
+    min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1.5px dashed var(--green);
+    background: #fff; font-size: 14px; color: var(--green-dark);
+  }
+  .hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+  .finish {
+    max-width: 640px; margin: 18px auto 0; padding: 0 14px 20px;
+  }
+  .finish .box {
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px 16px;
+    box-shadow: 0 2px 10px rgba(60,40,10,.08);
+  }
+  .finish h2 { margin: 0 0 4px; font-size: 20px; }
+  .finish p { margin: 0 0 8px; color: var(--muted); }
+  .big {
+    display: block; width: 100%; min-height: 56px; margin-top: 12px; border: 0; border-radius: 16px;
+    font-size: 18px; font-weight: 700; color: #fff; background: var(--green);
+  }
+  .big.alt { background: #fff; color: var(--green-dark); border: 2px solid var(--green); }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; color: var(--green-dark); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  pre {
+    white-space: pre-wrap; word-wrap: break-word; background: #f7f3ea; border-radius: 12px;
+    padding: 12px; font-size: 13px; margin: 6px 0 0;
+  }
+  .reset { background: none; border: 0; color: var(--muted); text-decoration: underline; margin: 16px auto 0; display: block; min-height: 44px; }
+
+  .swapbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: var(--green-dark); color: #fff;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .swapbar button { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 0; font-weight: 700; background: #fff; color: var(--green-dark); }
+
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+  .overlay[hidden], .swapbar[hidden] { display: none; }
+  .sheet {
+    background: var(--cream); width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto;
+    border-radius: 22px 22px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+  }
+  .sheet header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .sheet h2 { margin: 0; font-size: 20px; }
+  .sheet .close { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #ece4d2; font-size: 20px; }
+  .sheet h4 { margin: 16px 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+  .opt {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    min-height: 56px; padding: 8px 12px; margin-bottom: 8px; border-radius: 14px;
+    border: 1.5px solid var(--line); background: #fff;
+  }
+  .opt .e { font-size: 26px; }
+  .opt b { display: block; }
+  .opt small { color: var(--muted); }
+  .own { display: flex; gap: 8px; margin-top: 6px; }
+  .own input { flex: 1; min-height: 52px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
+  .own button { min-height: 52px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--green); color: #fff; font-weight: 700; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+    background: #222; color: #fff; padding: 12px 18px; border-radius: 99px; font-size: 15px;
+    opacity: 0; pointer-events: none; transition: all .25s; z-index: 80; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  body.swapping { padding-bottom: 90px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🎄 Dinner plan · Dec 17–28</h1>
+  <p>Hi Danielle! 👋 This is Steven's draft for the next two weeks. Make it yours. Nothing here is final.</p>
+  <ul class="howto">
+    <li><b>❤️ 👍 🙅</b> Tap how you feel about each meal.</li>
+    <li><b>✏️ Change</b> Pick something else, or type your own idea.</li>
+    <li><b>↕️ Move</b> Swap a meal with another night.</li>
+    <li><b>📨 Send</b> All done? Tap the green button at the bottom.</li>
+  </ul>
+</header>
+
+<div class="progress" id="progress">
+  <span id="progressText"></span>
+  <div class="bar"><i id="progressBar"></i></div>
+</div>
+
+<main id="list"></main>
+
+<section class="finish">
+  <div class="box">
+    <h2>All done? 🎉</h2>
+    <p>Anything else you want Steven to know?</p>
+    <textarea id="general" placeholder="Other ideas, allergies, guests coming, treats you want…"></textarea>
+    <button class="big" id="sendBtn">📨 Send my choices to Steven</button>
+    <button class="big alt" id="copyBtn">📋 Copy instead</button>
+    <details>
+      <summary>👀 Preview what will be sent</summary>
+      <pre id="preview"></pre>
+    </details>
+    <button class="reset" id="resetBtn">Start over</button>
+  </div>
+</section>
+
+<div class="swapbar" id="swapbar" hidden>
+  <span id="swapText">Tap the meal to swap with</span>
+  <button id="swapCancel">Cancel</button>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <header>
+      <h2 id="sheetTitle">What sounds good instead?</h2>
+      <button class="close" id="sheetClose" aria-label="Close">✕</button>
+    </header>
+    <h4>Your own idea</h4>
+    <div class="own">
+      <input id="ownInput" type="text" placeholder="Type any meal…" enterkeyhint="done">
+      <button id="ownSave">Use it</button>
+    </div>
+    <div id="optList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- Meal catalog ---------- */
+const MEALS = {
+  soup:     { e: '🍲', name: "Spicy Chicken Soup", desc: "Cozy crockpot soup topped with cheese, chips, salsa and sour cream.", meta: ['Chicken', 'Crockpot'] },
+  sliders:  { e: '🍔', name: "Hamburger Sliders", desc: "Cheesy beef sliders on Hawaiian rolls with garlic butter. Quick, so we can eat before the evening rush.", meta: ['Beef', '30 min'] },
+  gyros:    { e: '🥙', name: "Greek Chicken Gyros", desc: "Yogurt-marinated chicken in warm pitas with tzatziki and veggies.", meta: ['Chicken', 'Marinate in the morning'] },
+  eggsand:  { e: '🍳', name: "Fried Egg Sandwiches", desc: "Eggs your way with cheese and bacon on English muffins. Fruit on the side.", meta: ['Eggs', 'Brunch'] },
+  spaghetti:{ e: '🍝', name: "Spaghetti with Meat Sauce", desc: "Classic meat sauce, shredded cheese and breadsticks.", meta: ['Beef', '25 min'] },
+  tater:    { e: '🥔', name: "Danielle's Tater Tot Hot Dish", desc: "Beef, corn and cream of chicken soup under crispy tater tots.", meta: ['Beef', '45 min, mostly baking'] },
+  bowls:    { e: '🌯', name: "Chipotle Chicken Burrito Bowls", desc: "Chipotle-marinated chicken over rice with beans, corn, salsa and all the toppings.", meta: ['Chicken', 'Marinate Monday night'] },
+  frenchdip:{ e: '🥪', name: "Jodie's French Dip", desc: "Slow-cooker beef roast on hoagie rolls with au jus for dipping.", meta: ['Beef roast', 'Crockpot, 8 hr'] },
+  frenchtoast:{ e: '🍞', name: "Fluffy French Toast", desc: "Golden French toast for a slow Sunday brunch.", meta: ['Eggs', 'Brunch'] },
+  tomato:   { e: '🍅', name: "Grandma Lolo's Tomato Hot Dish", desc: "Egg noodles, ground beef and tomato soup. Steven's favorite.", meta: ['Beef', '25 min'] },
+  orange:   { e: '🍊', name: "Orange Chicken over Rice", desc: "Crispy orange chicken over rice with steamed broccoli.", meta: ['Chicken', '25 min'] },
+  leftovers:{ e: '🥡', name: "Leftovers / flex night", desc: "Reheat what's in the fridge. No cooking.", meta: ['No cooking'] },
+
+  openEve:  { e: '🎄', name: "Christmas Eve appetizer dinner", desc: "Your call, Danielle. What do you want on the table?", meta: ['Open for you'], open: true,
+              ideas: ["Tonye's Salsa & chips", 'Game Day Dip', 'Tzatziki & pita', 'Charcuterie / snack board', 'Meatballs', 'Cheese & crackers'] },
+  openXmas: { e: '🎁', name: "Christmas dinner", desc: "Your call, Danielle. What does the day deserve?", meta: ['Open for you'], open: true,
+              ideas: ['Ribeye roast (on sale at HEB through 12/24)', 'BBQ brisket', 'Turkey & fixings', 'Lasagna', 'Chicken dinner'] },
+
+  tacos:    { e: '🌮', name: "Build-Your-Own Beef Tacos", desc: "Taco bar with all the toppings and rice.", meta: ['Beef', 'Had 12/1'], recent: true },
+  chili:    { e: '🌶️', name: "Slow Cooker Beef & Bean Chili", desc: "Hearty chili with cheese, sour cream and breadsticks.", meta: ['Beef', 'Had 12/3'], recent: true },
+  pizza:    { e: '🍕', name: "Frozen Pizza + big salad", desc: "Easy night. Four pizzas and a green salad.", meta: ['Easy', 'Had 12/4'], recent: true },
+  bfd:      { e: '🥞', name: "Breakfast for Dinner", desc: "Scrambled eggs, bacon, protein waffles and fruit.", meta: ['Eggs', '20 min'] },
+  meatballs:{ e: '🧆', name: "Annie's Meatballs", desc: "Baked meatballs in creamy sauce. Great with mashed potatoes.", meta: ['Beef', 'Longer prep'] },
+  potato:   { e: '🥔', name: "Loaded Baked Potato Bar", desc: "Everybody builds their own with cheese, bacon, sour cream and chili.", meta: ['Easy to customize'] },
+  burgers:  { e: '🍔', name: "Grilled Burgers", desc: "Classic burgers on the grill.", meta: ['Beef', 'Grill'] },
+  lentil:   { e: '🥣', name: "Spicy Lentil Soup", desc: "Simple lentil soup with naan and mint yogurt.", meta: ['Vegetarian', '30 min'] },
+  pull:     { e: '🍖', name: "Jodie's Beef Pull Apart", desc: "BBQ roast in the slow cooker. Shredded for sandwiches or rice.", meta: ['Beef roast', 'Crockpot'] },
+  dutch:    { e: '🥐', name: "Dutch Babies", desc: "Big puffy oven pancakes. Good for breakfast or dinner.", meta: ['Eggs', '35 min'] }
+};
+
+/* ---------- Plan ---------- */
+const DAYS = [
+  { id:'d17', dow:'Thu', date:'Dec 17', hi:54, lo:36, rain:0,  note:"Teen Christmas party in the afternoon. Crockpot goes on in the morning.", slots:[{ id:'d17-d', label:'Dinner', meal:'soup' }] },
+  { id:'d18', dow:'Fri', date:'Dec 18', hi:59, lo:28, rain:3,  note:"Busy evening: swim at 6, cookie exchange, HOA trivia. Dinner by 5:15.", slots:[{ id:'d18-d', label:'Dinner', meal:'sliders' }] },
+  { id:'d19', dow:'Sat', date:'Dec 19', hi:60, lo:37, rain:3,  note:"Open evening.", slots:[{ id:'d19-d', label:'Dinner', meal:'gyros' }] },
+  { id:'d20', dow:'Sun', date:'Dec 20', hi:65, lo:42, rain:0,  note:"", slots:[{ id:'d20-b', label:'Brunch', meal:'eggsand' }, { id:'d20-d', label:'Dinner', meal:'spaghetti' }] },
+  { id:'d21', dow:'Mon', date:'Dec 21', hi:66, lo:50, rain:1,  note:"", slots:[{ id:'d21-d', label:'Dinner', meal:'tater' }] },
+  { id:'d22', dow:'Tue', date:'Dec 22', hi:77, lo:56, rain:16, note:"Taco Tuesday, Mexican night.", slots:[{ id:'d22-d', label:'Dinner', meal:'bowls' }] },
+  { id:'d23', dow:'Wed', date:'Dec 23', hi:62, lo:30, rain:20, note:"A cold front arrives. Easy day before Christmas Eve.", slots:[{ id:'d23-d', label:'Dinner', meal:'frenchdip' }] },
+  { id:'d24', dow:'Thu', date:'Dec 24', hi:44, lo:29, rain:1,  note:"Christmas Eve", xmas:true, slots:[{ id:'d24-d', label:'Dinner', meal:'openEve' }] },
+  { id:'d25', dow:'Fri', date:'Dec 25', hi:52, lo:34, rain:2,  note:"Merry Christmas", xmas:true, slots:[{ id:'d25-d', label:'Dinner', meal:'openXmas' }] },
+  { id:'d26', dow:'Sat', date:'Dec 26', hi:59, lo:42, rain:3,  note:"", slots:[{ id:'d26-d', label:'Dinner', meal:'leftovers' }] },
+  { id:'d27', dow:'Sun', date:'Dec 27', hi:57, lo:39, rain:6,  note:"", slots:[{ id:'d27-b', label:'Brunch', meal:'frenchtoast' }, { id:'d27-d', label:'Dinner', meal:'tomato' }] },
+  { id:'d28', dow:'Mon', date:'Dec 28', hi:64, lo:44, rain:6,  note:"", slots:[{ id:'d28-d', label:'Dinner', meal:'orange' }] }
+];
+
+const SLOT_INDEX = {};
+DAYS.forEach(d => d.slots.forEach(s => { SLOT_INDEX[s.id] = { day: d, slot: s }; }));
+const SLOT_IDS = Object.keys(SLOT_INDEX);
+
+/* ---------- State ---------- */
+const KEY = 'doroff-dinner-plan-2026-12-16';
+function freshState() {
+  const slots = {};
+  SLOT_IDS.forEach(id => { slots[id] = { meal: SLOT_INDEX[id].slot.meal, custom: '', reaction: '', comment: '' }; });
+  return { slots, general: '' };
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || freshState(); } catch (e) { S = freshState(); }
+SLOT_IDS.forEach(id => { if (!S.slots[id]) S.slots[id] = freshState().slots[id]; });
+if (typeof S.general !== 'string') S.general = '';
+
+const UI = { swapFrom: null, sheetFor: null, noteOpen: {} };
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+function esc(t) { const d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+
+function resolve(slotId) {
+  const st = S.slots[slotId];
+  if (st.meal === 'custom') {
+    return { e: '💡', name: st.custom || 'Your idea', desc: "Danielle's idea", meta: ['New suggestion'], custom: true };
+  }
+  return MEALS[st.meal];
+}
+function isChanged(slotId) { return S.slots[slotId].meal !== SLOT_INDEX[slotId].slot.meal; }
+function isReviewed(slotId) {
+  const st = S.slots[slotId];
+  const m = resolve(slotId);
+  if (m.open) return !!st.custom.trim();
+  return !!st.reaction || isChanged(slotId);
+}
+function dayLabel(slotId) {
+  const { day, slot } = SLOT_INDEX[slotId];
+  return day.dow + ' ' + day.date.replace('Dec ', '12/') + (day.slots.length > 1 ? ' ' + slot.label : '');
+}
+function wxIcon(d) { return d.hi <= 50 ? '❄️' : (d.rain >= 15 ? '🌦️' : '☀️'); }
+
+/* ---------- Render ---------- */
+function render() {
+  const list = $('list');
+  list.innerHTML = DAYS.map(d => {
+    const slots = d.slots.map(s => slotHtml(s.id)).join('');
+    const title = d.xmas ? d.note : '';
+    const note = (!d.xmas && d.note) ? `<p class="daynote">${esc(d.note)}</p>` : '';
+    return `
+      <article class="day ${d.xmas ? 'xmas' : ''}">
+        <div class="dayhead">
+          <div class="date"><b>${d.dow}</b><span>${d.date}${title ? ' · ' + esc(title) : ''}</span></div>
+          <div class="wx">${wxIcon(d)} ${d.hi}° / ${d.lo}°<small>${d.rain}% rain${d.lo <= 32 ? ' · freezing' : ''}</small></div>
+        </div>
+        ${note}
+        ${slots}
+      </article>`;
+  }).join('');
+  updateProgress();
+  updatePreview();
+  document.body.classList.toggle('swapping', !!UI.swapFrom);
+}
+
+function slotHtml(id) {
+  const st = S.slots[id];
+  const m = resolve(id);
+  const { day, slot } = SLOT_INDEX[id];
+  const changed = isChanged(id);
+  const cls = ['slot'];
+  if (UI.swapFrom === id) cls.push('picking');
+  else if (UI.swapFrom) cls.push('pick');
+
+  const chips = (m.meta || []).map(t => `<span class="chip ${m.recent && /Had/.test(t) ? 'warn' : ''}">${esc(t)}</span>`).join('');
+  let extra = '';
+  if (m.open) {
+    const ideas = m.ideas.map((t, i) => `<button type="button" data-act="idea" data-slot="${id}" data-i="${i}">+ ${esc(t)}</button>`).join('');
+    extra = `
+      <textarea data-field="custom" data-slot="${id}" placeholder="Type the menu here, or tap some ideas below…">${esc(st.custom)}</textarea>
+      <div class="ideas">${ideas}</div>`;
+  }
+  const react = m.open ? '' : `
+    <div class="react">
+      <button type="button" class="love ${st.reaction === 'love' ? 'on' : ''}" data-act="react" data-v="love" data-slot="${id}"><span>❤️</span>Love it</button>
+      <button type="button" class="ok ${st.reaction === 'ok' ? 'on' : ''}" data-act="react" data-v="ok" data-slot="${id}"><span>👍</span>Sounds fine</button>
+      <button type="button" class="no ${st.reaction === 'no' ? 'on' : ''}" data-act="react" data-v="no" data-slot="${id}"><span>🙅</span>Not feeling it</button>
+    </div>`;
+  const noteOpen = UI.noteOpen[id] || st.comment;
+  return `
+    <div class="${cls.join(' ')}" data-slot-card="${id}">
+      <div class="slotlabel">${esc(slot.label)}${changed ? '<span class="badge">Changed</span>' : ''}</div>
+      <div class="meal">
+        <div class="emoji">${m.e}</div>
+        <div>
+          <h3>${esc(m.name)}</h3>
+          <p>${esc(m.desc)}</p>
+          <div class="meta">${chips}</div>
+        </div>
+      </div>
+      ${extra}
+      ${react}
+      <div class="tools">
+        <button type="button" data-act="change" data-slot="${id}">✏️ Change</button>
+        <button type="button" data-act="move" data-slot="${id}">↕️ Move</button>
+        <button type="button" class="ghost" data-act="note" data-slot="${id}">💬 Note</button>
+        ${changed ? `<button type="button" class="ghost" data-act="undo" data-slot="${id}">↩️ Undo</button>` : ''}
+      </div>
+      ${noteOpen ? `<textarea data-field="comment" data-slot="${id}" placeholder="Anything to add about this one?">${esc(st.comment)}</textarea>` : ''}
+    </div>`;
+}
+
+function updateProgress() {
+  const total = SLOT_IDS.length;
+  const done = SLOT_IDS.filter(isReviewed).length;
+  $('progressText').textContent = done === total
+    ? '🎉 All reviewed. Scroll down to send!'
+    : `${done} of ${total} meals reviewed`;
+  $('progressBar').style.width = (done / total * 100) + '%';
+}
+
+/* ---------- Summary ---------- */
+const REACT = { love: '❤️ Love it', ok: '👍 Sounds fine', no: '🙅 Not feeling it' };
+function buildSummary() {
+  const lines = ["Hi Steven! Here's my dinner feedback 🎄", ''];
+  DAYS.forEach(d => {
+    d.slots.forEach(s => {
+      const st = S.slots[s.id];
+      const m = resolve(s.id);
+      const orig = MEALS[s.meal];
+      const label = dayLabel(s.id);
+      const name = m.name;
+      let line;
+      if (m.open) {
+        line = `🎄 ${label}: ${st.custom.trim() || '(no idea yet)'}`;
+      } else if (isChanged(s.id)) {
+        line = `🔄 ${label}: ${name}${m.custom ? ' (my idea)' : ''}  [was: ${orig.name}]`;
+        if (st.reaction) line += ` ${REACT[st.reaction]}`;
+      } else {
+        line = `${st.reaction ? REACT[st.reaction].split(' ')[0] : '➖'} ${label}: ${name}${st.reaction ? ' (' + REACT[st.reaction].split(' ').slice(1).join(' ') + ')' : ''}`;
+      }
+      lines.push(line);
+      if (st.comment.trim()) lines.push('   💬 ' + st.comment.trim());
+    });
+  });
+  if (S.general.trim()) { lines.push('', '📝 ' + S.general.trim()); }
+  return lines.join('\n');
+}
+function updatePreview() { $('preview').textContent = buildSummary(); }
+
+/* ---------- Actions ---------- */
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function swapSlots(a, b) {
+  const A = S.slots[a], B = S.slots[b];
+  ['meal', 'custom', 'reaction', 'comment'].forEach(k => { const tmp = A[k]; A[k] = B[k]; B[k] = tmp; });
+}
+function startSwap(id) {
+  UI.swapFrom = id;
+  $('swapText').textContent = `Moving ${resolve(id).name}. Tap the meal to swap with.`;
+  $('swapbar').hidden = false;
+  render();
+  window.scrollTo({ top: Math.max(0, window.scrollY - 1) });
+}
+function endSwap() { UI.swapFrom = null; $('swapbar').hidden = true; render(); }
+
+function openSheet(id) {
+  UI.sheetFor = id;
+  const current = S.slots[id].meal;
+  const plan = DAYS.flatMap(d => d.slots.map(s => s.meal)).filter((m, i, a) => a.indexOf(m) === i);
+  const mk = key => {
+    const m = MEALS[key];
+    const sub = m.open ? 'Fill in your own menu' : (m.recent ? m.meta.find(t => /Had/.test(t)) + ' (a recent one)' : m.desc);
+    return `<button type="button" class="opt" data-pick="${key}"><span class="e">${m.e}</span><span><b>${esc(m.name)}</b><small>${esc(sub)}</small></span></button>`;
+  };
+  const onPlan = plan.filter(k => k !== current && !MEALS[k].open);
+  const rest = Object.keys(MEALS).filter(k => !plan.includes(k) && k !== current && !MEALS[k].open);
+  $('sheetTitle').textContent = 'What sounds good for ' + dayLabel(id) + '?';
+  $('optList').innerHTML = `<h4>From this plan</h4>${onPlan.map(mk).join('')}<h4>More from our recipe box</h4>${rest.map(mk).join('')}`;
+  $('ownInput').value = '';
+  $('overlay').hidden = false;
+}
+function closeSheet() { UI.sheetFor = null; $('overlay').hidden = true; }
+
+function applyMeal(id, key, custom) {
+  const st = S.slots[id];
+  st.meal = key; st.custom = custom || ''; st.reaction = '';
+  save(); closeSheet(); render();
+  toast('Updated ✓');
+}
+
+document.addEventListener('click', e => {
+  if (UI.swapFrom) {
+    const card = e.target.closest('[data-slot-card]');
+    if (e.target.closest('#swapCancel')) return;
+    if (card) {
+      const target = card.dataset.slotCard;
+      if (target === UI.swapFrom) { endSwap(); return; }
+      const from = UI.swapFrom;
+      swapSlots(from, target);
+      save();
+      const msg = `Swapped ${dayLabel(from)} ↔ ${dayLabel(target)}`;
+      endSwap();
+      toast(msg);
+      return;
+    }
+  }
+  const b = e.target.closest('[data-act]');
+  if (b) {
+    const id = b.dataset.slot;
+    switch (b.dataset.act) {
+      case 'react': {
+        const v = b.dataset.v;
+        S.slots[id].reaction = S.slots[id].reaction === v ? '' : v;
+        save(); render();
+        if (v === 'no' && S.slots[id].reaction === 'no') openSheet(id);
+        break;
+      }
+      case 'change': openSheet(id); break;
+      case 'move': startSwap(id); break;
+      case 'note': UI.noteOpen[id] = !UI.noteOpen[id] || !!S.slots[id].comment; render(); break;
+      case 'undo': {
+        const st = S.slots[id]; st.meal = SLOT_INDEX[id].slot.meal; st.custom = ''; save(); render(); toast('Back to the original ✓');
+        break;
+      }
+      case 'idea': {
+        const m = resolve(id), idea = m.ideas[+b.dataset.i], st = S.slots[id];
+        st.custom = st.custom.trim() ? st.custom.replace(/\s+$/, '') + ', ' + idea : idea;
+        save(); render();
+        break;
+      }
+    }
+    return;
+  }
+  const pick = e.target.closest('[data-pick]');
+  if (pick && UI.sheetFor) { applyMeal(UI.sheetFor, pick.dataset.pick, ''); return; }
+  if (e.target === $('overlay')) closeSheet();
+});
+
+document.addEventListener('input', e => {
+  const f = e.target.dataset && e.target.dataset.field;
+  if (f) {
+    S.slots[e.target.dataset.slot][f] = e.target.value;
+    save(); updateProgress(); updatePreview();
+  } else if (e.target.id === 'general') {
+    S.general = e.target.value; save(); updatePreview();
+  }
+});
+
+$('sheetClose').addEventListener('click', closeSheet);
+$('swapCancel').addEventListener('click', e => { e.stopPropagation(); endSwap(); });
+function saveOwn() {
+  const v = $('ownInput').value.trim();
+  if (!v) { $('ownInput').focus(); return; }
+  applyMeal(UI.sheetFor, 'custom', v);
+}
+$('ownSave').addEventListener('click', saveOwn);
+$('ownInput').addEventListener('keydown', e => { if (e.key === 'Enter') saveOwn(); });
+
+$('sendBtn').addEventListener('click', async () => {
+  const text = buildSummary();
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Dinner feedback', text }); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  location.href = 'sms:?&body=' + encodeURIComponent(text);
+});
+$('copyBtn').addEventListener('click', async () => {
+  const text = buildSummary();
+  try { await navigator.clipboard.writeText(text); }
+  catch (err) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  toast('Copied! Paste it into a text to Steven 📋');
+});
+$('resetBtn').addEventListener('click', () => {
+  if (!confirm('Clear all your choices and start over?')) return;
+  S = freshState(); UI.noteOpen = {}; save(); $('general').value = ''; render(); window.scrollTo({ top: 0 });
+});
+
+$('general').value = S.general;
+render();
+</script>
+</body>
+</html>
